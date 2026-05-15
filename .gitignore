@@ -3,3 +3,4 @@ FileContentIndex
 /DevXBarchartDemo/obj
 bin
 .vs
+*.user

@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using DevExpress.Maui;
+using Microsoft.Extensions.Logging;
 
 namespace DevXBarchartDemo
 {
@@ -9,6 +10,8 @@ namespace DevXBarchartDemo
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+            .UseDevExpress()       // Main DevExpress registration
+            .UseDevExpressCharts() // Specific registration for ChartView and PieChartView
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -16,7 +19,7 @@ namespace DevXBarchartDemo
                 });
 
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
 
             return builder.Build();
