@@ -9,7 +9,7 @@
             Padding="30,0"
             Spacing="25">
 
-            <Grid ColumnDefinitions="9*,1*">
+            <Grid ColumnDefinitions="*,*">
                 <dx:ChartView HeightRequest="180" SelectionMode="None">
 
                     <dx:ChartView.Series>

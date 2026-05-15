@@ -4,6 +4,9 @@ namespace DevXBarchartDemo;
 
 public partial class MainPage : ContentPage
 {
+    const int year = 2026;
+    const int month = 5;
+
     public record DailyEvent
     {
         public DateTime Date { get; init; }
@@ -19,7 +22,7 @@ public partial class MainPage : ContentPage
     public void Update()
     {
         var events = LoadEvents();
-        var dailyEvents = FillUpMissingDays(events, 2026, 5);
+        var dailyEvents = FillUpMissingDays(events, year, month);
         chartSeries.DataSource = dailyEvents;
 
         axisYRange.VisualMax = 10;
@@ -69,12 +72,12 @@ public partial class MainPage : ContentPage
 
     IList<DailyEvent> LoadEvents() => new List<DailyEvent>
         {
-            new() { Date = DateTime.Now.AddDays(-5), Value = 10 },
-            new() { Date = DateTime.Now.AddDays(-4), Value = 20 },
-            new() { Date = DateTime.Now.AddDays(-3), Value = 15 },
-            new() { Date = DateTime.Now.AddDays(-2), Value = 25 },
-            new() { Date = DateTime.Now.AddDays(-1), Value = 30 },
-            new() { Date = DateTime.Now.AddDays(-10), Value = 2 },
+            new() { Date = new DateTime(year, month, 1), Value = 10 },
+            new() { Date = new DateTime(year, month, 2), Value = 20 },
+            new() { Date = new DateTime(year, month, 3), Value = 15 },
+            new() { Date = new DateTime(year, month, 20), Value = 25 },
+            new() { Date = new DateTime(year, month, 5), Value = 30 },
+            new() { Date = new DateTime(year, month, 26), Value = 2 },
         };
 
     sealed class SelectedDatesProvider(IEnumerable<DateTime> dates, string format) : IAxisLabelTextFormatter
